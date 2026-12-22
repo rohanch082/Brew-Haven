@@ -51,7 +51,7 @@ export function setSessionCookie(res: Response, token: string) {
   res.cookie(env.cookieName, token, {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: 'lax',
+    sameSite: env.isProd ? 'none' : 'lax',
     path: '/',
     maxAge: env.sessionTtlHours * 60 * 60 * 1000,
   });
@@ -61,7 +61,7 @@ export function clearSessionCookie(res: Response) {
   res.clearCookie(env.cookieName, {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: 'lax',
+    sameSite: env.isProd ? 'none' : 'lax',
     path: '/',
   });
 }

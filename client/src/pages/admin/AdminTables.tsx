@@ -19,7 +19,7 @@ import { Input, Toggle } from '../../components/ui/FormControls';
 import { Modal } from '../../components/ui/Modal';
 import { usePublicSettings } from '../../context/SettingsContext';
 import { useToast } from '../../context/ToastContext';
-import { api, downloadFromApi, getErrorMessage } from '../../lib/api';
+import { api, apiUrl, downloadFromApi, getErrorMessage } from '../../lib/api';
 import { cn } from '../../lib/format';
 import type { AdminTable } from '../../types';
 
@@ -293,7 +293,7 @@ export default function AdminTables() {
       return;
     }
     try {
-      const response = await fetch(`/api/admin/tables/${table.id}/qr?format=png`, { credentials: 'include' });
+      const response = await fetch(apiUrl(`/admin/tables/${table.id}/qr?format=png`), { credentials: 'include' });
       if (!response.ok) throw new Error('Could not load the QR code.');
       const blob = await response.blob();
       const objectUrl = URL.createObjectURL(blob);
@@ -488,7 +488,7 @@ export default function AdminTables() {
                   )}
                 >
                   <img
-                    src={`/api/admin/tables/${table.id}/qr?format=png`}
+                    src={apiUrl(`/admin/tables/${table.id}/qr?format=png`)}
                     alt={`QR code for table ${table.number}`}
                     loading="lazy"
                     className="h-full w-full object-contain"
@@ -553,7 +553,7 @@ export default function AdminTables() {
                   </div>
                 ) : (
                   <img
-                    src={`/api/admin/tables/${qrTable.id}/qr?format=png`}
+                    src={apiUrl(`/admin/tables/${qrTable.id}/qr?format=png`)}
                     alt={`QR code for table ${qrTable.number}`}
                     onLoad={() => setQrLoaded(true)}
                     onError={() => setQrError(true)}

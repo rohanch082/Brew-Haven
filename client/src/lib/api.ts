@@ -10,6 +10,13 @@ export class ApiError extends Error {
     this.code = code;
     this.details = details;
   }
+
+}
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  return `${API_BASE_URL}/api${path.startsWith('/') ? path : `/${path}`}`;
 }
 
 interface ApiOptions extends Omit<RequestInit, 'body'> {
@@ -22,7 +29,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(apiUrl(path), {
       credentials: 'include',
       ...rest,
       headers: {
@@ -50,7 +57,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
 export async function downloadFromApi(path: string, fallbackName: string): Promise<void> {
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, { credentials: 'include' });
+    response = await fetch(apiUrl(path), { credentials: 'include' });
   } catch {
     throw new ApiError('Could not reach the server to download the file.', 0, 'NETWORK_ERROR');
   }
