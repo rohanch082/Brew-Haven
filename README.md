@@ -258,6 +258,16 @@ Build output:
 11. Keep `server/uploads` on a persistent volume if you do not use Cloudinary.
 12. Restrict direct public access to the database and keep API secrets on the server.
 
+### Render deployment
+
+The repository includes a `render.yaml` Blueprint for the API service. When creating the
+Blueprint, provide `DATABASE_URL`, `PUBLIC_APP_URL`, and `CLIENT_ORIGINS`. Render generates
+a valid `JWT_SECRET` automatically.
+
+For an existing Render service, set `JWT_SECRET` manually in the service's Environment tab.
+The value must be at least 32 characters and should be a random value, not the variable name
+or a placeholder.
+
 ## Security and data rules
 
 - Zod validates request bodies, query strings and route params.
