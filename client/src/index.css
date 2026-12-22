@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400..700&family=Playfair+Display:ital,wght@0,500..900;1,500..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-porcelain font-sans text-coffee antialiased;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-caramel/30 text-espresso;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-espresso;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-caramel ring-offset-2 ring-offset-porcelain;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-espresso/[0.07] bg-white shadow-card;
+  }
+
+  .glass {
+    @apply border border-white/20 bg-white/80 backdrop-blur-xl;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-espresso/80 backdrop-blur-xl;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-caramel-700;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-espresso/85;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-espresso/15 bg-white px-4 py-3 text-[15px] text-coffee shadow-sm transition placeholder:text-coffee/35 hover:border-espresso/25 focus:border-caramel focus:ring-2 focus:ring-caramel/20 disabled:cursor-not-allowed disabled:bg-espresso/[0.03] disabled:text-coffee/50;
+  }
+
+  .field-select {
+    @apply field-input appearance-none bg-[length:18px] bg-[right_0.9rem_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%233B241C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .skeleton {
+    @apply rounded-2xl bg-espresso/[0.07];
+    background-image: linear-gradient(90deg, rgba(59, 36, 28, 0) 0, rgba(255, 255, 255, 0.75) 50%, rgba(59, 36, 28, 0) 100%);
+    background-size: 600px 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 36, 28, 0.2) transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-espresso/20;
+  }
+
+  .table-shell {
+    @apply w-full min-w-[720px] border-collapse text-left text-sm;
+  }
+
+  .table-shell thead th {
+    @apply whitespace-nowrap border-b border-espresso/10 bg-espresso/[0.025] px-4 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-espresso/60 first:pl-5 last:pr-5;
+  }
+
+  .table-shell tbody td {
+    @apply border-b border-espresso/[0.06] px-4 py-3.5 align-middle first:pl-5 last:pr-5;
+  }
+
+  .table-shell tbody tr {
+    @apply transition-colors hover:bg-caramel/[0.045];
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  }
+}
