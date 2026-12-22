@@ -77,6 +77,8 @@ export function allowedOrigins(): string[] {
   const set = new Set<string>();
   for (const origin of env.clientOrigins) set.add(origin);
   if (env.publicAppUrl) set.add(env.publicAppUrl);
+  const renderExternalUrl = process.env.RENDER_EXTERNAL_URL?.replace(/\/+$/, '');
+  if (renderExternalUrl) set.add(renderExternalUrl);
   if (!env.isProd) {
     set.add('http://localhost:5173');
     set.add('http://127.0.0.1:5173');
