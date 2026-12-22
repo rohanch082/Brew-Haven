@@ -148,7 +148,10 @@ function summarize(
   const bestsellerMap = new Map<string, { menuItemId: number | null; name: string; quantity: number; revenuePaise: number }>();
   const categoryMap = new Map<string, { name: string; quantity: number; revenuePaise: number }>();
   const paymentMap = new Map<string, { method: string; label: string; orders: number; revenuePaise: number }>();
-  const typeMap = new Map<string, { type: string; label: string; orders: number; revenuePaise: number }>();
+  const typeMap = new Map<string, { type: string; label: string; orders: number; revenuePaise: number }>([
+    ['DINE_IN', { type: 'DINE_IN', label: 'Dine-In', orders: 0, revenuePaise: 0 }],
+    ['PARCEL', { type: 'PARCEL', label: 'Parcel', orders: 0, revenuePaise: 0 }],
+  ]);
 
   let totalRevenuePaise = 0;
   let totalOrders = 0;
@@ -171,10 +174,6 @@ function summarize(
     packaging: number;
     total: number;
   }[] = [];
-
-  for (const bucket of buckets) {
-    typeMap.set(bucket.key, { type: bucket.key, label: bucket.label, orders: 0, revenuePaise: 0 });
-  }
 
   for (const order of orders) {
     const date = dateKeyInTz(order.createdAt, timezone);
