@@ -508,7 +508,7 @@ router.get(
     const format = req.query.format === 'svg' ? 'svg' : 'png';
     const download = req.query.download === '1';
     const base = await resolveQrBaseUrl(req);
-    const targetUrl = `${base}/order?table=${table.number}`;
+    const targetUrl = `${base}/menu?table=${table.number}`;
     const options = {
       errorCorrectionLevel: 'M' as const,
       margin: 2,

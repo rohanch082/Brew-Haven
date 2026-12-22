@@ -260,7 +260,7 @@ export default function AdminTables() {
   };
 
   const copyLink = async (table: AdminTable) => {
-    const url = `${qrBaseUrl}/order?table=${table.number}`;
+    const url = `${qrBaseUrl}/menu?table=${table.number}`;
     try {
       await navigator.clipboard.writeText(url);
       toast.success('Link copied', url);
@@ -297,7 +297,7 @@ export default function AdminTables() {
       if (!response.ok) throw new Error('Could not load the QR code.');
       const blob = await response.blob();
       const objectUrl = URL.createObjectURL(blob);
-      const targetUrl = `${qrBaseUrl}/order?table=${table.number}`;
+      const targetUrl = `${qrBaseUrl}/menu?table=${table.number}`;
       popup.document.write(`<!doctype html>
 <html lang="en">
 <head>
@@ -354,7 +354,7 @@ export default function AdminTables() {
 
   const activeCount = tables.filter((table) => table.isActive).length;
   const isLocalQr = /^https?:\/\/(localhost|127\.0\.0\.1)/i.test(qrBaseUrl);
-  const previewUrl = qrTable ? `${qrBaseUrl}/order?table=${qrTable.number}` : '';
+  const previewUrl = qrTable ? `${qrBaseUrl}/menu?table=${qrTable.number}` : '';
 
   return (
     <PageTransition>
@@ -389,7 +389,7 @@ export default function AdminTables() {
             <span className="ml-auto hidden min-w-0 max-w-full items-center gap-1.5 sm:inline-flex">
               <QrCode className="h-3.5 w-3.5 shrink-0 text-caramel-700" />
               <span className="text-coffee/45">QRs open</span>
-              <code className="truncate rounded-md bg-cream px-2 py-0.5 text-[11px] font-semibold text-espresso">{qrBaseUrl}/order?table=N</code>
+              <code className="truncate rounded-md bg-cream px-2 py-0.5 text-[11px] font-semibold text-espresso">{qrBaseUrl}/menu?table=N</code>
             </span>
           </div>
           {isLocalQr ? (
