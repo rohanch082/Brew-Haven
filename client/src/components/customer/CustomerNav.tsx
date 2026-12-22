@@ -31,7 +31,7 @@ export function CustomerNav({
     : 'Choose order type';
   const contextLink =
     orderContext?.orderType === 'DINE_IN' && orderContext.tableNumber
-      ? `/order?table=${orderContext.tableNumber}`
+      ? `/menu?table=${orderContext.tableNumber}`
       : '/order';
 
   return (
